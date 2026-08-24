@@ -1,11 +1,12 @@
+[![CRAN status](https://www.r-pkg.org/badges/version/harness)](https://CRAN.R-project.org/package=harness)
+[![CRAN downloads](https://cranlogs.r-pkg.org/badges/grand-total/harness)](https://cran.r-project.org/package=harness)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20615125.svg)](https://doi.org/10.5281/zenodo.20615125)
+[![r-universe](https://pcbrom.r-universe.dev/badges/harness)](https://pcbrom.r-universe.dev/harness)
 [![R-CMD-check](https://github.com/pcbrom/harness/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/pcbrom/harness/actions/workflows/R-CMD-check.yaml)
 [![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
 # harness
-
-<!-- badges: start -->
-<!-- badges: end -->
 
 `harness` launches a command-line coding agent of your choice in a terminal tab
 pre-configured for a professional R role. A role is described by a curated
@@ -58,6 +59,20 @@ coders it launches; it positions the agent inside the R workflow and curates it
 for the work at hand.
 
 ## Installation
+
+Install the released version from CRAN:
+
+``` r
+install.packages("harness")
+```
+
+The latest build is also on r-universe:
+
+``` r
+install.packages("harness",
+                 repos = c("https://pcbrom.r-universe.dev",
+                           "https://cloud.r-project.org"))
+```
 
 The development version can be installed from GitHub:
 
@@ -168,6 +183,7 @@ preparing the environment and the catalogue, and launching a coder.
 | `scaffold_layout(name, dir, create =)` | create the role's folder layout |
 | `adapters()` | registered coder names |
 | `launch(adapter, role, ...)` | open the coder in a terminal tab |
+| `send_selection_to_coder()` | RStudio addin: send the editor selection and a note to the coder terminal |
 
 ### Discovering roles and skills
 
@@ -378,8 +394,7 @@ gate, not a ranking of coders.
 
 ## Roles in this version
 
-Seventeen curated harnesses ship in the current development version. List them
-with `role_list()`:
+Seventeen curated harnesses ship with the package. List them with `role_list()`:
 
 | Role | Focus |
 |---|---|
@@ -411,6 +426,23 @@ time, any harness that does not. The system prompt of each role instructs the
 agent to write scripts into the role's layout folders and to leave execution to
 the user. The agent writes, the user runs.
 
+## Editor bridge (RStudio addin)
+
+Inside RStudio, `send_selection_to_coder()` reads the current editor selection,
+asks for a short note, and sends the note with a `file:line` reference to the
+coder running in the harness terminal that `launch()` opened. Bind it to a
+keyboard shortcut through Tools, Modify Keyboard Shortcuts, Addins; then select
+code, press the shortcut, type a note, and the message lands in the coder's
+prompt.
+
+RStudio registers addins at startup, so after installing or updating the package
+restart RStudio for the addin to appear. The keyboard shortcut is set once,
+through Tools, Modify Keyboard Shortcuts, Addins; it is stored in the RStudio
+configuration and persists across sessions and reinstalls.
+
+The addin forwards text the user wrote; it does not run an agent loop and does
+not call a language model. It needs RStudio and an open harness terminal.
+
 ## Decision log
 
 Every role, including roles contributed later, carries a decision-log
@@ -420,6 +452,26 @@ and `Result`. The `Result` section lists the files written and leaves a line for
 the run outcome, filled after the user runs the script. The `logs/` directory is
 scaffolded for every role and the entries form an audit trail that pairs each
 generated artifact with the reasoning behind it.
+
+## Citation
+
+Cite the package through its concept DOI, which always resolves to the latest
+release:
+
+``` bibtex
+@software{carvalhobrom_harness_2026,
+  title   = {harness: Curated Agentic Harnesses for R Professional Roles},
+  author  = {Carvalho Brom, Pedro},
+  year    = {2026},
+  doi     = {10.5281/zenodo.20615125},
+  url     = {https://doi.org/10.5281/zenodo.20615125},
+  note    = {R package}
+}
+```
+
+When the exact release matters, cite the version DOI of that release instead;
+each one is listed on the
+[Zenodo record](https://doi.org/10.5281/zenodo.20615125).
 
 ## License
 

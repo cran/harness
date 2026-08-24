@@ -1,6 +1,6 @@
 Package: harness
 Title: Curated Agentic Harnesses for R Professional Roles
-Version: 0.1.0
+Version: 0.2.0
 Authors@R: 
     person("Pedro", "Carvalho Brom", , "pcbrom@gmail.com",
            role = c("aut", "cre", "cph"),
@@ -24,9 +24,9 @@ Config/testthat/edition: 3
 URL: https://github.com/pcbrom/harness
 BugReports: https://github.com/pcbrom/harness/issues
 NeedsCompilation: no
-Packaged: 2026-06-04 16:59:39 UTC; pcbrom
+Packaged: 2026-08-24 14:25:16 UTC; pcbrom
 Author: Pedro Carvalho Brom [aut, cre, cph] (ORCID:
     <https://orcid.org/0000-0002-1288-7695>)
 Maintainer: Pedro Carvalho Brom <pcbrom@gmail.com>
 Repository: CRAN
-Date/Publication: 2026-06-09 15:40:13 UTC
+Date/Publication: 2026-08-24 16:30:09 UTC
